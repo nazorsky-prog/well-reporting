@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Well Reporting</title>
+  <style>
+    body { font-family: sans-serif; margin: 0; padding: 24px; background: #f4f4f4; text-align: center; }
+    h1 { font-size: 22px; }
+    p { color: #333; }
+    a.btn {
+      display: block; max-width: 360px; margin: 14px auto; padding: 18px;
+      background: #2e7d32; color: white; text-decoration: none;
+      border-radius: 8px; font-size: 18px;
+    }
+    a.btn.alt { background: #1565c0; }
+  </style>
+</head>
+<body>
+  <h1 id="title">Well Reporting</h1>
+  <p id="message">Choose what you want to submit.</p>
+  <a class="btn" id="diversion" href="#">Report Diversion (Meter Reading)</a>
+  <a class="btn alt" id="pou" href="#">Report Place of Use (Draw Field)</a>
+
+  <script>
+    // Replace with the share links for each survey
+    const DIVERSION_URL = "https://arcg.is/1O4jvP1";
+    const POU_URL = "https://arcg.is/0Oqznf1";
+
+    const win = new URLSearchParams(location.search).get("win");
+    if (win) {
+      document.getElementById("title").textContent = "Well " + win;
+      document.getElementById("message").textContent =
+        "Choose what you want to submit. When the form opens, scan this well's QR code.";
+    } else {
+      document.getElementById("message").textContent = "Scan the QR code on your well to start.";
+    }
+
+    document.getElementById("diversion").href = DIVERSION_URL;
+    document.getElementById("pou").href = POU_URL;
+  </script>
+</body>
+</html>
