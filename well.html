@@ -51,8 +51,8 @@
       document.getElementById("title").textContent = "Well " + win;
       document.getElementById("wellNum").textContent = win;
       document.getElementById("wellBox").style.display = "block";
-      document.getElementById("message").textContent =
-        "Tap Report Diversion, then paste this number into the Unique Well ID box.";
+      document.getElementById("message").innerHTML =
+        "Welcome! Below is this well's unique ID number. Select the blue or green button depending on what data you'd like to submit. You <b>MUST</b> enter this unique ID number in the survey.";
     } else {
       document.getElementById("message").textContent = "Scan the QR code on your well to start.";
     }
