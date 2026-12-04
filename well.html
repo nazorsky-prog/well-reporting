@@ -24,19 +24,18 @@
 
   <script>
     // Replace with the share links for each survey
-    const DIVERSION_URL = "https://arcg.is/1O4jvP1";
+    const DIVERSION_URL = "https://survey123.arcgis.com/share/58666f3c3bc245fa895814b95e852f5f";
     const POU_URL = "https://arcg.is/0Oqznf1";
 
     const win = new URLSearchParams(location.search).get("win");
     if (win) {
       document.getElementById("title").textContent = "Well " + win;
-      document.getElementById("message").textContent =
-        "Choose what you want to submit. When the form opens, scan this well's QR code.";
-    } else {
-      document.getElementById("message").textContent = "Scan the QR code on your well to start.";
     }
+    const withWell = url => win
+      ? `${url}${url.includes("?") ? "&" : "?"}WELL_ID=${encodeURIComponent(win)}`
+      : url;
 
-    document.getElementById("diversion").href = DIVERSION_URL;
+    document.getElementById("diversion").href = withWell(DIVERSION_URL);
     document.getElementById("pou").href = POU_URL;
   </script>
 </body>
